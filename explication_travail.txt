@@ -1,0 +1,155 @@
+Mini-Projet NLP - Classification des sujets d’actualités (Groupe D)
+
+## 1. Introduction et Objectifs
+
+Ce mini-projet a pour objectif de mettre en pratique un **pipeline complet de NLP** (Natural Language Processing) sur un jeu de données d’actualités, en suivant les consignes du cours de Dr. Boutheina BEN ISMAIL.
+Le projet vise à :
+
+* Explorer et analyser un dataset adapté (20NewsGroups).
+* Prétraiter et nettoyer les textes.
+* Extraire des caractéristiques linguistiques et des représentations vectorielles (Bag-of-Words, TF-IDF, Word2Vec).
+* Implémenter plusieurs modèles de Machine Learning (Naive Bayes, Logistic Regression, SVM, Random Forest) et un modèle Deep Learning (LSTM).
+* Évaluer les modèles avec des métriques standards (Accuracy, F1-score, matrice de confusion, courbes ROC).
+
+Le but final est de **classifier automatiquement des textes d’actualités** dans leurs catégories respectives.
+
+## 2. Exploration des Données
+
+* **Dataset utilisé :** `20Newsgroups`, avec 6 catégories sélectionnées :
+  `alt.atheism`, `talk.religion.misc`, `comp.graphics`, `sci.space`, `rec.sport.baseball`, `rec.autos`.
+* **Taille :**
+
+  * Documents d’entraînement : 3545
+  * Documents de test : 2365
+  * Nombre de catégories : 6
+
+### Analyse descriptive :
+
+* Longueur moyenne des textes : ~1200 caractères.
+* Nombre moyen de mots par texte : ~230 mots.
+* Distribution des catégories équilibrée, avec quelques variations.
+
+### Visualisations :
+
+* Histogrammes du nombre de mots et longueur des textes.
+* Barplot de distribution des catégories.
+* Boxplot du nombre de mots par catégorie.
+
+## 3. Prétraitement
+
+Chaque texte a subi les étapes suivantes :
+
+1. Conversion en minuscules.
+2. Tokenization (découpage en mots) avec NLTK.
+3. Suppression des stopwords (mots vides, ex : "the", "and").
+4. Lemmatisation (réduction à la racine du mot).
+5. Filtrage pour ne conserver que les tokens alphabétiques.
+
+**Objectif :** obtenir des textes propres et normalisés, adaptés à l’apprentissage automatique.
+
+## 4. Analyse Linguistique
+
+### 4.1 POS Tagging
+
+* Chaque mot est annoté avec sa catégorie grammaticale (verbe, nom, adjectif, etc.).
+* Permet de mieux comprendre la structure des textes et d’extraire des patterns linguistiques.
+
+### 4.2 Extraction des adjectifs
+
+* Les adjectifs sont extraits pour détecter les mots descriptifs les plus fréquents.
+* Visualisation des 15 adjectifs les plus fréquents (barplot).
+
+### 4.3 NER (Named Entity Recognition)
+
+* Identification des entités nommées : personnes, organisations, lieux, dates, etc.
+* Permet d’analyser les entités importantes dans les textes.
+
+## 5. Feature Engineering
+
+Trois techniques de représentation des textes ont été utilisées :
+
+1. **Bag-of-Words (BoW)**
+
+   * Comptage simple des mots présents dans chaque document.
+   * Limité aux 5000 mots les plus fréquents.
+
+2. **TF-IDF (Term Frequency - Inverse Document Frequency)**
+
+   * Pondère les mots selon leur importance dans le corpus.
+   * Permet de réduire l’effet des mots très fréquents mais peu informatifs.
+
+3. **Word2Vec**
+
+   * Représentation vectorielle dense des mots.
+   * Chaque texte est représenté par la moyenne des vecteurs de ses mots.
+   * Capture les similarités sémantiques entre mots.
+
+## 6. Modélisation
+
+### 6.1 Modèles Machine Learning (ML)
+
+* **Naive Bayes (TF-IDF)** : rapide et efficace pour les textes.
+* **Logistic Regression (TF-IDF)** : modèle linéaire robuste.
+* **SVM (TF-IDF)** : support vector machine pour classification multi-classes.
+* **Random Forest (Word2Vec)** : modèle d’ensemble, plus complexe mais puissant.
+
+### 6.2 Modèle Deep Learning (DL)
+
+* **LSTM (Long Short-Term Memory)**
+
+  * Architecture : Embedding → LSTM → Dense → Dropout → Softmax.
+  * Paramètres :
+
+    * Embedding dimension = 128
+    * LSTM units = 128
+    * Dropout = 0.5
+  * Prétraitement : tokenization, padding des séquences à longueur maximale de 200.
+
+## 7. Évaluation des Modèles
+
+### Métriques utilisées :
+
+* **Accuracy** : proportion de prédictions correctes.
+* **F1-Score** : moyenne harmonique de précision et rappel, adaptée aux classes déséquilibrées.
+* **Matrice de confusion** : analyse détaillée des erreurs de classification.
+* **Courbes ROC multi-classes** : performance du modèle pour chaque classe.
+
+### Résultats :
+
+| Modèle               | Accuracy | F1-Score |
+| -------------------- | -------- | -------- |
+| Naive Bayes (TF-IDF) | 0.7735   | 0.7624   |
+| Logistic Regression  | 0.7481   | 0.7400   |
+| SVM                  | 0.7650   | 0.7540   |
+| Random Forest        | 0.7050   | 0.6900   |
+| LSTM                 | 0.6827   | 0.6815   |
+
+* **Meilleur modèle ML** : Naive Bayes avec TF-IDF.
+* LSTM a donné des performances légèrement inférieures, mais a l’avantage de capturer des relations séquentielles.
+
+### Analyse des erreurs :
+
+* Les classes les plus confondues sont souvent proches sémantiquement (ex : `rec.autos` vs `rec.sport.baseball`).
+* Quelques exemples de textes mal classés sont visualisés pour comprendre les limitations.
+
+## 8. Fichiers Générés
+
+* `exploration_donnees.png` → visualisation de l’exploration des données.
+* `adjectifs.png` → top adjectifs fréquents.
+* `lstm_training.png` → courbes d’entraînement et de validation LSTM.
+* `model_comparison.png` → comparaison des accuracy et F1-scores.
+* `confusion_matrix.png` → matrice de confusion du meilleur modèle.
+* `roc_curves.png` → courbes ROC multi-classes.
+
+## 9. Livrables
+
+1. Notebook Python complet (`.ipynb`).
+2. Rapport PDF (expliquant tout le pipeline et résultats).
+3. `requirements.txt` pour installer les dépendances.
+
+## 10. Conclusion et Perspectives
+
+* Pipeline NLP complet appliqué sur la classification de sujets d’actualités.
+* Comparaison de plusieurs techniques de Feature Engineering et modèles ML/DL.
+* Visualisation et analyse des résultats pour interprétation.
+* **Perspectives** : augmenter le nombre de catégories, améliorer le prétraitement (ex : détection de bigrammes), déployer via une interface web (Flask ou Streamlit).

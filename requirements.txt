@@ -1,0 +1,22 @@
+# Bibliothèques pour calcul et manipulation de données
+numpy==1.25.0
+pandas==2.1.0
+
+# Bibliothèques de machine learning
+scikit-learn==1.3.0
+
+# Bibliothèques de visualisation
+matplotlib==3.8.0
+seaborn==0.12.2
+
+# Bibliothèques NLP
+nltk==3.9.0
+spacy==3.6.0
+gensim==4.3.0
+
+# Bibliothèques Deep Learning
+tensorflow==2.14.0
+
+# Télécharger le modèle SpaCy anglais séparément
+# Commande à exécuter après l'installation :
+# python -m spacy download en_core_web_sm
